@@ -15,7 +15,7 @@ RUN chmod +x ./mvnw && ./mvnw -Pnative -DskipTests native:compile
 # Native runtime dependencies
 # Distroless Debian 13 does not ship zlib, but the GraalVM native executable links to libz.so.1.
 #
-FROM debian:trixie-slim@sha256:26f98ccd92fd0a44d6928ce8ff8f4921b4d2f535bfa07555ee5d18f61429cf0c AS runtimelibs
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS runtimelibs
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends zlib1g \
@@ -29,7 +29,7 @@ RUN libpath="$(find /lib /usr/lib -name 'libz.so.1' | head -n 1)" \
 #
 # Native runtime
 #
-FROM gcr.io/distroless/base-debian13:nonroot@sha256:a696c7c8545ba9b2b2807ee60b8538d049622f0addd85aee8cec3ec1910de1f9 AS runtime
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:90ec1ffea069bc956aefca8e868eaf22db7126950e25fc63913c07a5c518ec75 AS runtime
 
 WORKDIR /app
 COPY --from=runtimelibs /out/ /
